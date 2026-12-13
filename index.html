@@ -7,7 +7,7 @@
 <meta name="description" content="两台用 Sculta 建模的机器人：可爱挥手的 ROBO-01 与宇树 Unitree G1 人形机器人，拖动旋转、缩放查看 3D 模型。">
 <meta property="og:title" content="机器人展厅 · Robot Gallery">
 <meta property="og:description" content="ROBO-01 × Unitree G1 — Sculta 建模，Antigravity 通过 MCP 完成。">
-<meta property="og:image" content="/robo-01.png">
+<meta property="og:image" content="/robo-01.jpg">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <style>
   :root{--bg:#0b1017;--panel:#131b26;--line:#223146;--text:#e8eef6;--muted:#93a5bb;--cyan:#35d6e8;--coral:#ff7a5c}
@@ -46,7 +46,7 @@
 </nav>
 <main>
   <div class="stage">
-    <model-viewer id="viewer" src="/robo-01.glb" poster="/robo-01.png" alt="ROBO-01 3D 模型"
+    <model-viewer id="viewer" src="/robo-01.glb" poster="/robo-01.jpg" alt="ROBO-01 3D 模型"
       camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg"
       shadow-intensity="1" exposure="1.05" environment-image="neutral"
       camera-orbit="28deg 72deg auto" min-camera-orbit="auto auto 12%" max-camera-orbit="auto auto 260%">
@@ -72,13 +72,13 @@
 <script>
 const DATA = {
   robo: {
-    src: "/robo-01.glb", poster: "/robo-01.png", orbit: "28deg 72deg auto",
+    src: "/robo-01.glb", poster: "/robo-01.jpg", orbit: "28deg 72deg auto",
     title: "ROBO-01 · 挥手小机器人",
     desc: "大头、发光眼睛与胸口核心，右手挥手打招呼。110 个部件：仪表盘、电量条、颈部线缆、ROBO-01 名牌与发光底座。",
     specs: [["尺寸","约 191×164×290 mm"],["部件","110"],["网格","WT=ok · NM=0"]]
   },
   g1: {
-    src: "/g1.glb", poster: "/g1.png", orbit: "24deg 78deg auto",
+    src: "/g1.glb", poster: "/g1.jpg", orbit: "24deg 78deg auto",
     title: "Unitree G1 · 宇树人形机器人",
     desc: "按真机比例全尺寸建模：珍珠白外壳、黑色面罩双摄像头、窄腰长腿、三指手，胸口 G1 字样。粉丝向近似造型。",
     specs: [["尺寸","451×266×1330 mm"],["部件","45"],["真机","约 35 kg · 23 DOF"]]
