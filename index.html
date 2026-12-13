@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器人展厅 · Robot Gallery — ROBO-01 × Unitree G1</title>
+<meta name="description" content="两台用 Sculta 建模的机器人：可爱挥手的 ROBO-01 与宇树 Unitree G1 人形机器人，拖动旋转、缩放查看 3D 模型。">
+<meta property="og:title" content="机器人展厅 · Robot Gallery">
+<meta property="og:description" content="ROBO-01 × Unitree G1 — Sculta 建模，Antigravity 通过 MCP 完成。">
+<meta property="og:image" content="/robo-01.png">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<style>
+  :root{--bg:#0b1017;--panel:#131b26;--line:#223146;--text:#e8eef6;--muted:#93a5bb;--cyan:#35d6e8;--coral:#ff7a5c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#1a2a3f,var(--bg));color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+  header{padding:20px 20px 8px;text-align:center}
+  h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.04em}
+  h1 .x{color:var(--cyan)}
+  .sub{color:var(--muted);margin-top:6px;font-size:14px}
+  .tabs{display:flex;gap:10px;justify-content:center;padding:14px 16px 4px;flex-wrap:wrap}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 20px;border-radius:999px;font-size:16px;cursor:pointer;transition:.2s}
+  .tab:hover{border-color:var(--cyan)}
+  .tab.active{background:linear-gradient(135deg,#0e7490,#155e75);border-color:var(--cyan);box-shadow:0 0 18px rgba(53,214,232,.35)}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 16px 8px}
+  .stage{width:min(920px,100%);height:min(62vh,640px);min-height:380px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(700px 420px at 50% 78%,rgba(53,214,232,.14),transparent 65%),linear-gradient(180deg,#101927,#0c121c);overflow:hidden;position:relative}
+  model-viewer{width:100%;height:100%;--poster-color:transparent}
+  .hint{position:absolute;left:14px;bottom:12px;color:var(--muted);font-size:12.5px;background:rgba(10,16,24,.55);padding:5px 10px;border-radius:999px;pointer-events:none}
+  .info{width:min(920px,100%);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px 4px 4px}
+  .info h2{margin:0;font-size:20px}
+  .info p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.55;max-width:640px}
+  .specs{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--text);font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 16px 22px;line-height:1.7}
+  footer a{color:var(--cyan);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>机器人展厅 <span class="x">·</span> Robot Gallery</h1>
+  <div class="sub">Sculta 建模 · Antigravity 通过 MCP 完成 · 拖动旋转，滚轮/双指缩放</div>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab active" id="tab-robo" role="tab">🤖 ROBO-01</button>
+  <button class="tab" id="tab-g1" role="tab">🦿 Unitree G1 宇树人形</button>
+</nav>
+<main>
+  <div class="stage">
+    <model-viewer id="viewer" src="/robo-01.glb" poster="/robo-01.png" alt="ROBO-01 3D 模型"
+      camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg"
+      shadow-intensity="1" exposure="1.05" environment-image="neutral"
+      camera-orbit="28deg 72deg auto" min-camera-orbit="auto auto 12%" max-camera-orbit="auto auto 260%">
+    </model-viewer>
+    <div class="hint">拖动旋转 · 滚轮缩放 · 双击复位视角</div>
+  </div>
+  <section class="info">
+    <div>
+      <h2 id="info-title">ROBO-01 · 挥手小机器人</h2>
+      <p id="info-desc">大头、发光眼睛与胸口核心，右手挥手打招呼。110 个部件：仪表盘、电量条、颈部线缆、ROBO-01 名牌与发光底座。</p>
+    </div>
+    <div class="specs" id="info-specs">
+      <span class="chip">尺寸 <b>约 191×164×290 mm</b></span>
+      <span class="chip">部件 <b>110</b></span>
+      <span class="chip">网格 <b>WT=ok · NM=0</b></span>
+    </div>
+  </section>
+</main>
+<footer>
+  模型由 <a href="https://github.com/wrong-nebula/sculta" rel="noopener">Sculta</a>（GPL-3.0）生成 · G1 为粉丝向近似造型，非宇树官方 CAD<br>
+  <a href="/robo-01.glb" download>下载 ROBO-01 GLB</a> · <a href="/g1.glb" download>下载 G1 GLB</a>
+</footer>
+<script>
+const DATA = {
+  robo: {
+    src: "/robo-01.glb", poster: "/robo-01.png", orbit: "28deg 72deg auto",
+    title: "ROBO-01 · 挥手小机器人",
+    desc: "大头、发光眼睛与胸口核心，右手挥手打招呼。110 个部件：仪表盘、电量条、颈部线缆、ROBO-01 名牌与发光底座。",
+    specs: [["尺寸","约 191×164×290 mm"],["部件","110"],["网格","WT=ok · NM=0"]]
+  },
+  g1: {
+    src: "/g1.glb", poster: "/g1.png", orbit: "24deg 78deg auto",
+    title: "Unitree G1 · 宇树人形机器人",
+    desc: "按真机比例全尺寸建模：珍珠白外壳、黑色面罩双摄像头、窄腰长腿、三指手，胸口 G1 字样。粉丝向近似造型。",
+    specs: [["尺寸","451×266×1330 mm"],["部件","45"],["真机","约 35 kg · 23 DOF"]]
+  }
+};
+const viewer = document.getElementById("viewer");
+function show(key){
+  const d = DATA[key];
+  viewer.src = d.src; viewer.poster = d.poster;
+  viewer.cameraOrbit = d.orbit;
+  document.getElementById("info-title").textContent = d.title;
+  document.getElementById("info-desc").textContent = d.desc;
+  document.getElementById("info-specs").innerHTML =
+    d.specs.map(s => `<span class="chip">${s[0]} <b>${s[1]}</b></span>`).join("");
+  document.getElementById("tab-robo").classList.toggle("active", key === "robo");
+  document.getElementById("tab-g1").classList.toggle("active", key === "g1");
+  history.replaceState(null, "", key === "g1" ? "#g1" : "#robo");
+}
+document.getElementById("tab-robo").addEventListener("click", () => show("robo"));
+document.getElementById("tab-g1").addEventListener("click", () => show("g1"));
+viewer.addEventListener("dblclick", () => { viewer.cameraOrbit = DATA[location.hash === "#g1" ? "g1" : "robo"].orbit; });
+if (location.hash === "#g1") show("g1");
+</script>
+</body>
+</html>
